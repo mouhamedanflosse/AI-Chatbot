@@ -13,14 +13,14 @@ export default function SSOCallback() {
 
   useEffect(() => {
     const completeRegistration = async () => {
-        console.log("User loaded:", user , "isLoaded:", isLoaded);
+      console.log("User loaded:", user, "isLoaded:", isLoaded);
       if (isLoaded && user) {
         try {
           // Save user to the database
           await onCompleteUserRegistration(
             user.fullName || `${user.firstName} ${user.lastName}`,
             user.id,
-            "owner" // this is hard coded for now 
+            "owner" // this is hard coded for now
           );
 
           toast.success("Successfully signed in!");
@@ -35,6 +35,10 @@ export default function SSOCallback() {
 
     completeRegistration();
   }, [isLoaded, user, router]);
+
+  setTimeout(() => {
+    console.log("User loaded:", user, "isLoaded:", isLoaded);
+  }, 10000);
 
   return (
     <div className="flex min-h-screen items-center justify-center">
