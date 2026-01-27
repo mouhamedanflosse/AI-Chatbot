@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server';
 // Define public routes (accessible to everyone)
 const isPublicRoute = createRouteMatcher([
   '/',
+  '/sso-callback',  // ← Add this!
 ]);
 
 // Define auth routes (only for unauthenticated users)
